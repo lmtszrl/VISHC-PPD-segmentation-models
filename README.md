@@ -4,7 +4,7 @@ Reference code for the deep-learning benchmark reported in
 
 > *A Vietnamese child and adult plantar pressure image dataset with eight-region annotations for foot pathology* (Data Descriptor, in preparation; corresponding author Hieu H. Pham, VinUniversity).
 
-The dataset (536 plantar-pressure images from 196 subjects, LabelMe polygons for the eight plantar regions P1–P8) is under internal review and will be released on figshare under CC BY 4.0 with the Data Descriptor. The DOI 10.6084/m9.figshare.34781376 is reserved and becomes active on release. The dataset is described in the README shipped with the data. This repository trains and evaluates five segmentation models under one protocol:
+The dataset (536 plantar-pressure images from 196 subjects, LabelMe polygons for the eight plantar regions P1–P8) has been deposited on figshare and is private during internal review. It will be made public under CC BY 4.0 with the Data Descriptor; the reserved DOI 10.6084/m9.figshare.34781376 becomes active on release. The dataset is described in the README shipped with the data. This repository trains and evaluates five segmentation models under one protocol:
 
 | model id | architecture | encoder pre-training | extra dependency |
 |---|---|---|---|

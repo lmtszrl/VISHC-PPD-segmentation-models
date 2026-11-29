@@ -4,7 +4,7 @@ Reference code for the deep-learning benchmark reported in
 
 > *A Vietnamese child and adult plantar pressure image dataset with eight-region annotations for foot pathology* (Data Descriptor, in preparation; corresponding author Hieu H. Pham, VinUniversity).
 
-The dataset (536 plantar-pressure images from 196 subjects, LabelMe polygons for the eight plantar regions P1–P8) is available on figshare under the DOI [10.6084/m9.figshare.34781376](https://doi.org/10.6084/m9.figshare.34781376) (CC BY 4.0) and is described in the README shipped with the data. This repository trains and evaluates five segmentation models under one protocol:
+The dataset (536 plantar-pressure images from 196 subjects, LabelMe polygons for the eight plantar regions P1–P8) is under internal review and will be released on figshare under CC BY 4.0 with the Data Descriptor. The DOI 10.6084/m9.figshare.34781376 is reserved and becomes active on release. The dataset is described in the README shipped with the data. This repository trains and evaluates five segmentation models under one protocol:
 
 | model id | architecture | encoder pre-training | extra dependency |
 |---|---|---|---|
@@ -108,4 +108,4 @@ Subclass `vishc_ppd.models.base.SegmentationModel`, return `{"out": logits}` at 
 
 ## 7. Citation and licence
 
-Code: MIT licence (`LICENSE`). Please cite the dataset by its DOI (10.6084/m9.figshare.34781376) and, once published, the Data Descriptor above; `CITATION.cff` carries the metadata for citation managers and GitHub's *Cite this repository* button. Data: CC BY 4.0, see the dataset README.
+Code: MIT licence (`LICENSE`). Once the dataset is released, please cite it by its DOI (10.6084/m9.figshare.34781376) together with the Data Descriptor above; `CITATION.cff` carries the metadata for citation managers and GitHub's *Cite this repository* button. Data: CC BY 4.0, see the dataset README.

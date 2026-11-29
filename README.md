@@ -4,7 +4,7 @@ Reference code for the deep-learning benchmark reported in
 
 > *A Vietnamese child and adult plantar pressure image dataset with eight-region annotations for foot pathology* (Data Descriptor, in preparation; corresponding author Hieu H. Pham, VinUniversity).
 
-The dataset (536 plantar-pressure images from 196 subjects, LabelMe polygons for the eight plantar regions P1–P8) has been deposited on figshare and is private during internal review. It will be made public under CC BY 4.0 with the Data Descriptor; the reserved DOI 10.6084/m9.figshare.34781376 becomes active on release. The dataset is described in the README shipped with the data. This repository trains and evaluates five segmentation models under one protocol:
+The dataset (536 plantar pressure images from 196 subjects, LabelMe polygons for the eight plantar regions P1–P8) has been deposited on figshare and is private during internal review. It will be made public under CC BY 4.0 with the Data Descriptor; the reserved DOI 10.6084/m9.figshare.34781376 becomes active on release. The dataset is described in the README shipped with the data. This repository trains and evaluates five segmentation models under one protocol:
 
 | model id | architecture | encoder pre-training | extra dependency |
 |---|---|---|---|
@@ -25,7 +25,7 @@ VISHC-PPD-segmentation-models/
 ├── evaluate.py            test-split metrics (native resolution, background-aware), multi-seed mean ± SD
 ├── validate_dataset.py    checks a dataset copy against the documented contract
 ├── scripts/run_benchmark.sh   all models × 3 seeds + evaluation
-├── scripts/make_reference_split.py   generates the released subject-level train/test split from the metadata table
+├── scripts/make_reference_split.py   generates the reference subject-level train/test split from the metadata table
 ├── scripts/annotation_consistency.py   region-area, paired-agreement, protocol-conformance and overlap statistics of the polygons
 ├── notebooks/VISHC_PPD_Colab.ipynb   the same pipeline on Google Colab
 ├── vishc_ppd/             the package
@@ -53,8 +53,8 @@ Python ≥ 3.10, PyTorch ≥ 2.2. A CUDA GPU with ≥ 12 GB is recommended for t
 
 ## 3. Data conventions implemented here
 
-* **Inputs.** The released dataset root (`VISHC-PPD-dataset/`) with `Full data (unclassified)/`, `train_test_split.csv` and `VISHC-PPD_metadata.csv`. Any plain folder of `<stem>.jpg` + `<stem>.json` pairs is also accepted (`--train_dir`, `--test_dir`, `--image_dir`).
-* **Rasterisation rule** (`vishc_ppd/data/annotations.py`). Polygons are painted in descending order of area, so where two regions overlap the smaller one wins — independent of the order of shapes in the JSON. Vertices are clipped to the image (35 polygons have vertices up to 1.3 px outside it), and self-intersecting outlines (50 polygons in the release) are repaired with `shapely.make_valid` before filling. Overlaps between neighbouring polygons are small (median 5 px² per pair, at most 1.05 % of a footprint per image; `scripts/annotation_consistency.py` reports these numbers). Regions that are absent from a footprint (5 documented images) simply produce no pixels.
+* **Inputs.** The dataset root (`VISHC-PPD-dataset/`) with `Full data (unclassified)/`, `train_test_split.csv` and `VISHC-PPD_metadata.csv`. Any plain folder of `<stem>.jpg` + `<stem>.json` pairs is also accepted (`--train_dir`, `--test_dir`, `--image_dir`).
+* **Rasterisation rule** (`vishc_ppd/data/annotations.py`). Polygons are painted in descending order of area, so where two regions overlap the smaller one wins, independent of the order of shapes in the JSON. Vertices are clipped to the image (35 polygons have vertices up to 1.3 px outside it), and self-intersecting outlines (50 polygons in the dataset) are repaired with `shapely.make_valid` before filling. Overlaps between neighbouring polygons are small (median 5 px² per pair, at most 1.05 % of a footprint per image; `scripts/annotation_consistency.py` reports these numbers). Regions that are absent from a footprint (5 documented images) produce no pixels.
 * **Labels** are parsed strictly (`P1`…`P8` only); anything else raises an error, so a corrupted annotation cannot silently become background.
 * **Validation split** inside `train.py` is made by subject (`S0001` …), never by image, so the two feet / two devices of one participant never straddle train and validation.
 * **Metrics** (`vishc_ppd/metrics.py`) are computed at the native image resolution from a 9 × 9 confusion matrix that includes background; scores are then reported for P1–P8. False positives painted onto the background therefore lower IoU and precision.
@@ -69,7 +69,7 @@ DATA="/path/to/VISHC-PPD-dataset"
 python validate_dataset.py --dataset_root "$DATA"
 
 # 1) train (defaults: 60 epochs, batch 8, AdamW, head LR 3e-4 / encoder LR 3e-5, 3 warm-up epochs, cosine, 512x256,
-#    encoder frozen for the first 3 epochs — the same protocol for every model)
+#    encoder frozen for the first 3 epochs; the same protocol for every model)
 python train.py --model unet          --dataset_root "$DATA" --out_dir runs/unet/seed42          --seed 42
 python train.py --model dinov2_vitb14 --dataset_root "$DATA" --out_dir runs/dinov2_vitb14/seed42 --seed 42
 
